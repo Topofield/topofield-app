@@ -29,10 +29,7 @@ const PROHIBIDOS: [string, RegExp][] = [
 // La página de presentación (Fase 45) sí nombra a la universidad: es la
 // mención del trabajo de grado, que es lo que la página tiene que decir, no
 // una nota de desarrollo. Solo se le levanta esa regla; las demás le aplican.
-const NOMBRAN_LA_UNIVERSIDAD = [
-  /^app\/page\.tsx$/,
-  /^components\/landing\/mencion-ud\.tsx$/,
-];
+const NOMBRAN_LA_UNIVERSIDAD = [/^app\/page\.tsx$/];
 
 /**
  * El código sin comentarios: los comentarios pueden explicar el desarrollo,
