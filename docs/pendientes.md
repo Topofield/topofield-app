@@ -18,7 +18,9 @@ No queda ninguna petición abierta.
 El mismo día pidió las invitaciones por solicitud y el rediseño de la página
 de presentación: la **Fase 46**
 ([`prds/45-invitaciones.md`](./prds/45-invitaciones.md)), **cerrada** el
-2026-11-22, y la **47**, la página.
+2026-11-22, y la **47**, la página
+([`prds/46-landing-producto.md`](./prds/46-landing-producto.md)), **cerrada**
+el 2026-11-30.
 
 ## Estado (2026-10-09)
 

@@ -34,9 +34,10 @@ de administración nueva y la base.
 >   (al log, sin clave de Resend), aceptación, registro en dos pasos,
 >   confirmación por Mailpit, proyecto de ejemplo, 404 para un usuario normal,
 >   el código usado rechazado— y el alta directa contra la API de Supabase sin
->   invitación respondió 500 sin crear la cuenta. **Lo que no se vio en local
->   es entrar sin confirmar**: queda para producción, tras apagar «Confirm
->   email».
+>   invitación respondió 500 sin crear la cuenta. Entrar sin confirmar se
+>   verificó el 2026-11-30, en la Fase 47, tras reiniciar Supabase local: el
+>   invitado llega directo al dashboard, con su nombre y su proyecto de
+>   ejemplo.
 > - **Manual:** «Primeros pasos» pasa de 8 a 10 capturas; las cuatro de la
 >   aplicación ya dentro conservan sus bytes con el número nuevo.
 

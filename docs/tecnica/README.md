@@ -6,8 +6,9 @@ extenderlo.
 
 **Última actualización:** 2026-11-21 · Fase 45 cerrada (la página de
 presentación, sin migraciones: sale a producción con su merge); fases 38 a 43 en
-producción, con la migración de la 38 aplicada (§ 13) · Fase 46 cerrada
-(invitaciones por solicitud, sin desplegar: § 13) · 1240 tests y 159 pruebas de base (pgTAP) ·
+producción, con la migración de la 38 aplicada (§ 13) · Fases 46 y 47 cerradas
+(invitaciones por solicitud y la página de presentación como producto, sin
+desplegar: § 13) · 1239 tests y 159 pruebas de base (pgTAP) ·
 [topofield-app.vercel.app](https://topofield-app.vercel.app).
 
 Otros documentos:
@@ -102,6 +103,7 @@ Sin librerías de componentes: el sistema de diseño es propio, sobre Tailwind.
 | 44 | Los últimos pendientes | cerrada |
 | 45 | La página de presentación | cerrada |
 | 46 | Invitaciones por solicitud | cerrada |
+| 47 | La página de presentación como producto | cerrada |
 
 Las fases 7 en adelante no estaban en el § 9 del PRD: nacen del contraste del
 motor contra carteras de campo reales (`docs/carteras/`). Las 35 a 37 llevaron
@@ -227,14 +229,14 @@ src/
 │   │       └── settlement/[siteId]/     pestañas Panel · Puntos · BMs · Informe (Fase 37); export/ (Excel, Fase 38); visits/[visitId]/ con los pasos Libreta · Resultados
 │   ├── auth/callback/       confirmación de correo (Supabase Auth)
 │   ├── design-system/       galería del sistema de diseño (404 en producción)
-│   ├── page.tsx             la página de presentación, solo sin sesión (Fase 45); con sesión, el proxy lleva `/` al dashboard
+│   ├── page.tsx             la página de presentación, solo sin sesión (Fases 45 y 47); con sesión, el proxy lleva `/` al dashboard
 │   ├── layout.tsx           layout raíz, carga de fuentes
 │   ├── globals.css          tokens de tema y capas base
 │   └── icon.svg             favicon
 ├── components/
 │   ├── auth/                formulario de registro
 │   ├── design-system/       componentes propios reutilizables
-│   ├── landing/             la mención del trabajo de grado con el escudo y la poligonal del hero (Fase 45)
+│   ├── landing/             el escritorio y el teléfono del hero en SVG, las curvas de nivel y las ilustraciones de las secciones (Fase 47)
 │   ├── process/             cabecera, pasos y borrador comunes (Fases 35 a 37), el informe de un proceso (Fase 22) y los campos del equipo (Fase 44)
 │   ├── navigation/          barra superior y menú de cuenta (Fase 33); la guarda de cambios sin guardar (Fase 22) salió en la 37
 │   ├── polygonal/           pantalla por pasos de la poligonal: alta, amarre y mediciones en popups, ajuste (Fase 35)
@@ -246,7 +248,7 @@ src/
 │   ├── calculations/        algoritmos puros
 │   ├── validators/          reglas de validación
 │   ├── demo/                proyecto de ejemplo y carteras reales (Fase 21)
-│   ├── landing/             la poligonal del hero, calculada por el motor con la cartera TT4, y los textos y capturas de la página de presentación (Fase 45)
+│   ├── landing/             lo que el motor calcula para el hero: la poligonal V10 y Torre Alameda (Fases 45 y 47)
 │   ├── design/              escalas de gráfica, marcadores y contraste
 │   ├── export/              libros de Excel de los tres módulos con fórmulas vivas (Fase 38): `cells.ts`, las primitivas de celda; `formula-check.ts`, solo para pruebas
 │   ├── import/leveling/     lectores de libretas de nivel digital (Fase 16)
@@ -2830,7 +2832,7 @@ Objetivo declarado: la captura se hace en campo, desde el teléfono.
 
 ## 9. Pruebas
 
-1240 tests en 104 archivos, Vitest, entorno `node` **sin jsdom**. Además, 159
+1239 tests en 104 archivos, Vitest, entorno `node` **sin jsdom**. Además, 159
 pruebas de la base con pgTAP en once archivos (al final de esta sección).
 
 | Archivo | Tests | Cubre |
@@ -2912,7 +2914,7 @@ pruebas de la base con pgTAP en once archivos (al final de esta sección).
 | `lib/export/cells.test.ts` | 5 | Las primitivas de celda (Fase 38): columnas y celdas con el nombre de Excel; una fórmula lleva su resultado guardado y un dato su estilo; `roundHalfUp` redondea los medios como `Math.round`, también los negativos; los bloques de tolerancias copian `tolerances.ts`; el encabezado de cada hoja dice cuándo se exportó, sin la marca de la app (Fase 40) |
 | `lib/design/ui-sin-notas-de-desarrollo.test.ts` | 3 | **La interfaz no habla del desarrollo**: ningún texto de `components` ni `app` cita el PRD, fases, «la universidad», «hoy no» ni «la migración»; el quitado de comentarios no toca las URL (Fase 22) La página de presentación (Fase 45) queda exenta solo de la regla de «la universidad»: nombrarla es su mención del trabajo de grado |
 | `lib/landing/poligonal-ejemplo.test.ts` | 3 | **La poligonal del hero de la página de presentación** (Fase 45): sale del motor con el cierre de la cartera TT4 (12″, 1:7045, tercer orden), con sus seis lados, y el dibujo de la ajustada cierra en el arranque |
-| `lib/landing/capturas.test.ts` | 4 | Cada captura que enseña la página de presentación está en `docs/manual/capturas.json` (Fase 45) |
+| `lib/landing/asentamientos-ejemplo.test.ts` | 3 | **El teléfono del hero** (Fase 47): Torre Alameda sale del motor —ocho puntos, catorce visitas—, la tendencia baja, la banda contiene al promedio y el máximo de la última visita queda en precaución |
 | `lib/auth/invite-code.test.ts` | 7 | **El código de invitación** (Fase 46): ocho caracteres de un alfabeto sin 0, O, 1, I ni L; dos seguidos difieren; los bytes que sesgarían el reparto se descartan; se normaliza como la base y se muestra en dos grupos |
 | `lib/auth/next-path.test.ts` | 4 | `?next=` solo acepta rutas de la aplicación: ni otro dominio (`https:`, `//`, `/\`), ni caracteres de control (Fase 46) |
 | `lib/validators/invitation.test.ts` | 6 | La solicitud de invitación: lo obligatorio, el correo en minúsculas, los límites de la base y el campo trampa (Fase 46) |

@@ -56,7 +56,7 @@ El PRD principal define 6 fases (§ 9 del PRD). Las fases 7 en adelante no estab
 | 44 | Los últimos pendientes | [`prds/43-ultimos-pendientes.md`](./prds/43-ultimos-pendientes.md) | cerrada |
 | 45 | La página de presentación | [`prds/44-landing.md`](./prds/44-landing.md) | cerrada |
 | 46 | Invitaciones por solicitud | [`prds/45-invitaciones.md`](./prds/45-invitaciones.md) | cerrada |
-| 47 | La página de presentación como producto | [`prds/46-landing-producto.md`](./prds/46-landing-producto.md) | en curso |
+| 47 | La página de presentación como producto | [`prds/46-landing-producto.md`](./prds/46-landing-producto.md) | cerrada |
 
 El estado de cada fila se actualiza al avanzar (`pendiente` → `en curso` → `cerrada`). El mismo estado vive también en [`prds/README.md`](./prds/README.md) como índice rápido.
 
@@ -576,6 +576,21 @@ base. Ninguna línea ejecutable; los 492 tests siguen siendo los mismos.
 - **`capturas.mjs` reescribe las diecinueve capturas, cambien o no.** Cuatro
   salieron distintas solo por la fecha del día. Se restauraron: solo se
   commitea la captura cuya pantalla tocó la fase.
+
+### Cierre Fase 47 — La página de presentación como producto (2026-11-30)
+
+Las divergencias están en el PRD-de-fase (`prds/46-landing-producto.md`). La
+página pasa a vender el producto: el escritorio y el teléfono del hero se
+dibujan con lo que calcula el motor, y las secciones llevan ilustraciones.
+
+**Aprendizajes a llevar a fases siguientes:**
+
+- **Un mockup dibujado con los datos del motor no envejece.** Ni el escritorio
+  ni el teléfono son capturas: si cambia una regla del cálculo, la página
+  cambia con ella, y sus pruebas lo vigilan.
+- **Los tokens que se invierten con el tema no sirven para objetos físicos.**
+  El cuerpo de un teléfono es negro en los dos temas; con la tinta salía
+  claro en oscuro.
 
 ### Cierre Fase 46 — Invitaciones por solicitud (2026-11-22)
 

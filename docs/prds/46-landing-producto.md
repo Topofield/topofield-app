@@ -1,7 +1,8 @@
 # PRD-de-fase 47 — La página de presentación como producto
 
-**Estado:** en curso
+**Estado:** cerrada
 **Fecha de apertura:** 2026-11-22
+**Fecha de cierre:** 2026-11-30
 
 **Rama:** `fase-47-landing` (sale de `fase-46-invitaciones`: el botón
 «Solicitar invitación» ya existe allí)
@@ -17,6 +18,22 @@ presentando el proyecto. Por ejemplo no hay que decir que fue contrastado con
 carteras reales. Haz de cuenta que es landing de una SaaS terminada».
 Después, sobre la Universidad Distrital: **una franja bajo el hero**.
 **Módulo:** `src/app/page.tsx` y `src/components/landing/`.
+
+> **Divergencias de la implementación:**
+>
+> - **Los dos dispositivos son SVG enteros**, no HTML dentro de un marco: así
+>   escalan con el ancho sin transformar, y el texto sigue siendo texto. El
+>   escritorio lleva su barra de navegador en HTML.
+> - **Detrás del hero, curvas de nivel** (`curvas-de-nivel.tsx`), con una
+>   curva índice cada cinco como en un plano. El PRD no las pedía.
+> - **Torre Alameda sale del motor** (decisión 4), por el mismo camino que el
+>   guardado de una visita: no hizo falta fijar la serie.
+> - **El cuerpo del teléfono es negro en los dos temas** (con `--color-black`);
+>   con la tinta se volvía claro en oscuro. La banda del cierre sí se invierte:
+>   en oscuro queda clara.
+> - **Verificación en pantalla** en local: claro y oscuro a 1440, móvil a 390
+>   sin desborde, la animación a mitad del trazo y sin ella con «reducir
+>   movimiento», sin errores en consola.
 
 ## Qué cambia frente a la Fase 45
 

@@ -13,7 +13,7 @@ aprueba recibe un **código de invitación** con el que crea su cuenta.
 1. Abra TopoField en el navegador. Verá la página de presentación. Pulse
    **Solicitar invitación**.
 
-   ![Página de presentación de TopoField: la mención del trabajo de grado con el escudo de la Universidad Distrital, los botones Iniciar sesión y Solicitar invitación, y una poligonal calculada](../../public/manual/primeros-pasos/01-presentacion.png)
+   ![Página de presentación de TopoField: el titular, los botones Solicitar invitación e Iniciar sesión, y la aplicación en un escritorio, con una poligonal ajustada, y en un teléfono, con un control de asentamientos](../../public/manual/primeros-pasos/01-presentacion.png)
 
 2. Llene el formulario:
    - **Nombre** y **Apellido**: serán los de su cuenta.
