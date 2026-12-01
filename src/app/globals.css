@@ -182,6 +182,14 @@
     stroke-dashoffset: 1;
     animation: trazar-lado 0.32s ease-out forwards;
   }
+
+  /* La curva de asentamientos del teléfono del hero (Fase 47): se dibuja
+     después de la poligonal, de una vez. */
+  .curva-trazada {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: trazar-lado 1.4s ease-in-out 1.2s forwards;
+  }
 }
 
 @keyframes trazar-lado {
@@ -201,7 +209,8 @@
   }
 
   /* Sin espera: el dibujo del hero sale ya completo. */
-  .lado-trazado {
+  .lado-trazado,
+  .curva-trazada {
     animation: none;
     stroke-dashoffset: 0;
   }

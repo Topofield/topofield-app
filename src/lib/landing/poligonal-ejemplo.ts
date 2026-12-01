@@ -18,6 +18,9 @@ export interface LadoEjemplo {
   /** Azimut ya corregido angularmente, en grados decimales. */
   azimut: number;
   distancia: number;
+  /** Proyecciones corregidas, en metros (Fase 47: la tabla del escritorio). */
+  proyN: number;
+  proyE: number;
 }
 
 export interface VerticeEjemplo {
@@ -64,12 +67,21 @@ export function poligonalEjemplo(): PoligonalEjemplo | null {
   result.stations.forEach((estacion, i) => {
     const distancia = entrada.stations[i]?.distance;
     const siguiente = result.stations[i + 1];
-    if (distancia == null || estacion.azimuth == null || !siguiente) return;
+    if (
+      distancia == null ||
+      estacion.azimuth == null ||
+      estacion.correctedDeltaNorth == null ||
+      estacion.correctedDeltaEast == null ||
+      !siguiente
+    )
+      return;
     lados.push({
       desde: estacion.pointCode,
       hasta: siguiente.pointCode,
       azimut: estacion.azimuth,
       distancia,
+      proyN: estacion.correctedDeltaNorth,
+      proyE: estacion.correctedDeltaEast,
     });
   });
 
